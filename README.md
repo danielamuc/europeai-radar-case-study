@@ -4,8 +4,9 @@
 countries in their own languages every day, keeps the stories that are really about AI in Europe,
 and shows each one as a short English card linked to its sources. Every Monday it adds a strategic
 read, the *Weekly Europe Stand*, and an *Events* tab lists in-person AI events in 22 cities.
+Since December 2026, an **MCP server** brings the same news into people's AI assistants.
 
-[App Store](https://apps.apple.com/app/id6783374358) · [europeairadar.com](https://europeairadar.com)
+[App Store](https://apps.apple.com/app/id6783374358) · [europeairadar.com](https://europeairadar.com) · [MCP server](mcp/README.md)
 
 <p align="center">
   <img src="images/today.png" width="250" alt="The Today tab: Europe's AI news summarised in English, every story linked to its source">
@@ -39,6 +40,7 @@ system at once: **relevance, accuracy and cost.**
 | Share of the right stories the pipeline finds (recall) | **53% → 83%** |
 | Running cost of all AI | **under CHF 5 a month** (hard cap set in Google AI Studio) |
 | Human approval | every Weekly and every events update |
+| MCP server search (hybrid, 18 labelled searches) | **73%** of the right stories in the top 10, on average (53% for questions in plain words; see [MCP server](mcp/README.md)) |
 
 ## Architecture
 
@@ -159,6 +161,20 @@ GitHub *under the owner's name* ("via the Claude app"). So "merged by the founde
 the agent itself. Before publishing, the server checks with the GitHub API that the merge event
 has **no app attached**, and that the pull request changed nothing outside the content folder.
 If no draft arrives by Monday noon, a GitHub Action opens an issue to alert me.
+
+## 5. The news inside AI assistants: an MCP server
+
+People who work through an AI assistant can connect it to `https://api.europeairadar.com/mcp`.
+Five read-only tools give the assistant the news, the Weekly and the events, which it searches
+and cites on its own. **Full write-up: [mcp/README.md](mcp/README.md).**
+
+- **Hybrid search:** BM25 keywords plus embeddings from a small open-source model run on our own
+  server, fused with Reciprocal Rank Fusion. No embedding API, no cost per search.
+- **Measured:** 18 labelled searches. For the 8 in plain words, two Claude labellers judged 753
+  candidates blind and agreed on 750; I confirmed every label. 15 questions were put to an agent
+  with only this server, graded by an LLM judge.
+- **Safe by design:** the news is an attack surface for the user's agent, so only our own cleaned
+  text goes out. A planted injection in a test story was never followed.
 
 ## What I learned
 
