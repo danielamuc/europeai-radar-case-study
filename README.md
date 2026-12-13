@@ -4,7 +4,7 @@
 countries in their own languages every day, keeps the stories that are really about AI in Europe,
 and shows each one as a short English card linked to its sources. Every Monday it adds a strategic
 read, the *Weekly Europe Stand*, and an *Events* tab lists in-person AI events in 22 cities.
-Since December 2026, an **MCP server** brings the same news into people's AI assistants.
+Since December 2026, an [**MCP server**](mcp/README.md) brings the same news into people's AI assistants.
 
 [App Store](https://apps.apple.com/app/id6783374358) · [europeairadar.com](https://europeairadar.com) · [MCP server](mcp/README.md)
 
