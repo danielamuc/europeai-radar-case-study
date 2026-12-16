@@ -16,7 +16,7 @@ Since December 2026, an [**MCP server**](mcp/README.md) brings the same news int
   <img src="images/events.png" width="250" alt="The Events tab: in-person AI events across Europe, filterable by country and city">
 </p>
 
-I am the founder and product lead. I built it with AI coding agents (Claude Code): I owned the
+I am the creator and product lead. I built it with AI coding agents (Claude Code): I owned the
 product, the specs, the evaluation and every decision; the agents wrote most of the code. This
 repository tells the story of the product and its AI system. The app's own code is private.
 
@@ -55,7 +55,7 @@ flowchart LR
     C --> A[(App feed)]
     A --> M[Monday agent<br/>Claude Opus<br/>drafts the Weekly]
     M --> PR[Pull request]
-    PR -- founder merges --> S[Server checks who merged<br/>then publishes]
+    PR -- I merge --> S[Server checks who merged<br/>then publishes]
 ```
 
 **Stack:** Expo / React Native (iOS) · FastAPI + SQLite on a small VPS · Gemini via REST ·
@@ -97,7 +97,7 @@ Nothing changes in the app without a score.
 - **200 real stories** sampled from what the app showed, dropped, held back and never read, in
   more than 20 languages, each labelled *keep*, *drop* or *look deeper*. Labels were made blind to
   what the app had decided.
-- **Editorial rules from the founder:** I decided the 32 hardest cases myself (Is a European
+- **Editorial rules from the product lead:** I decided the 32 hardest cases myself (Is a European
   minister's opinion news? A national survey with no country named? A local AI meetup?). Those
   decisions became six written rules, and the other 168 stories were labelled by them.
 - **Examples in the prompts are never taken from the test set**, so the score is not flattered.
@@ -157,7 +157,7 @@ Two scheduled cloud agents (Claude Opus) run every Monday:
   date and the city**. The first run found 36 events; a spot check matched 8 of 8 to their pages.
 
 **Merging the pull request is the approval.** A detail worth sharing: the cloud agent acts on
-GitHub *under the owner's name* ("via the Claude app"). So "merged by the founder" alone could be
+GitHub *under the owner's name* ("via the Claude app"). So "merged by the owner" alone could be
 the agent itself. Before publishing, the server checks with the GitHub API that the merge event
 has **no app attached**, and that the pull request changed nothing outside the content folder.
 If no draft arrives by Monday noon, a GitHub Action opens an issue to alert me.
@@ -190,4 +190,4 @@ and cites on its own. **Full write-up: [mcp/README.md](mcp/README.md).**
 
 ---
 
-*Founder and product lead: Daniela Muc. Built with Claude Code.*
+*Creator and product lead: Daniela Muc. Built with Claude Code.*
